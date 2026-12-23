@@ -1,0 +1,74 @@
+/* ==========================================================================
+   RAKIT Design Tokens — Bridge untuk Filament v5
+   Sumber: ~/Projects/rakit/rakit.css (hanya token :root, tanpa kelas .rk-*)
+   ========================================================================== */
+
+:root {
+    /* Font Family */
+    --rk-font-family-heading: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    --rk-font-family-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+
+    /* Heading Scale */
+    --rk-h1: 36px;
+    --rk-h2: 30px;
+    --rk-h3: 24px;
+    --rk-h4: 20px;
+    --rk-h5: 16px;
+    --rk-h6: 14px;
+
+    /* Nisesa (Primary — Biru Kepemimpinan) */
+    --rk-nisesa-50: #eef4fb;
+    --rk-nisesa-100: #dce9f6;
+    --rk-nisesa-200: #b9d3ed;
+    --rk-nisesa-300: #8fb6e0;
+    --rk-nisesa-400: #5f94cf;
+    --rk-nisesa-500: #3a73ba;
+    --rk-nisesa-600: #245c9e;
+    --rk-nisesa-700: #1a4e8a;
+    --rk-nisesa-800: #13487f;
+    --rk-nisesa-900: #0d3157;
+    --rk-nisesa-950: #081f38;
+
+    /* Mening (Secondary / Surface — Awan Tenang) */
+    --rk-mening-50: #ffffff;
+    --rk-mening-100: #fafbfe;
+    --rk-mening-200: #f4f6fb;
+    --rk-mening-300: #e9edf5;
+    --rk-mening-400: #d8dfec;
+    --rk-mening-500: #c2cce0;
+    --rk-mening-600: #aab6cb;
+    --rk-mening-700: #8f9db3;
+    --rk-mening-800: #6f7d91;
+    --rk-mening-900: #4f5968;
+    --rk-mening-950: #2f353f;
+
+    /* Subawa (Accent — Surya Berwibawa) */
+    --rk-subawa-50: #fff8e6;
+    --rk-subawa-100: #fdefc2;
+    --rk-subawa-200: #fbe08a;
+    --rk-subawa-300: #f8cf4f;
+    --rk-subawa-400: #f5c22e;
+    --rk-subawa-500: #f3b41b;
+    --rk-subawa-600: #d99e16;
+    --rk-subawa-700: #b88512;
+    --rk-subawa-800: #93690e;
+    --rk-subawa-900: #6e4e0a;
+    --rk-subawa-950: #453006;
+
+    /* Semantic Aliases */
+    --rk-color-primary: var(--rk-nisesa-800);
+    --rk-color-secondary: var(--rk-mening-200);
+    --rk-color-accent: var(--rk-subawa-500);
+
+    /* Radius */
+    --rk-radius-xs: 4px;
+    --rk-radius-sm: 6px;
+    --rk-radius-md: 8px;
+    --rk-radius-lg: 12px;
+    --rk-radius-xl: 16px;
+    --rk-radius-full: 9999px;
+
+    /* Elevation */
+    --rk-shadow-card: 0 1px 2px 0 rgba(19, 72, 127, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.03);
+    --rk-shadow-card-hover: 0 4px 12px -2px rgba(19, 72, 127, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+}
