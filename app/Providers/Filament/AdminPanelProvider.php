@@ -74,6 +74,8 @@ class AdminPanelProvider extends PanelProvider
                 NavigationGroup::make('Dashboard')->icon('heroicon-o-squares-2x2'),
                 NavigationGroup::make('CRM')->icon('heroicon-o-chat-bubble-left-right')->collapsed(),
                 NavigationGroup::make('Indonesia')->icon('heroicon-o-map')->collapsed(),
+                NavigationGroup::make('Forms')->icon('heroicon-o-pencil-square')->collapsed(),
+                NavigationGroup::make('Tables')->icon('heroicon-o-table-cells')->collapsed(),
                 NavigationGroup::make('Charts')->icon('heroicon-o-chart-pie')->collapsed(),
                 NavigationGroup::make('UI Elements')->icon('heroicon-o-puzzle-piece')->collapsed(),
             ])

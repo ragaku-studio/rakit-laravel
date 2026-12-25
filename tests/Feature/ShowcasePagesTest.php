@@ -18,7 +18,7 @@ class ShowcasePagesTest extends TestCase
     {
         $slugs = [];
 
-        foreach (['charts', 'ui', 'indonesia', 'crm'] as $section) {
+        foreach (['charts', 'ui', 'indonesia', 'crm', 'tables'] as $section) {
             foreach (glob(__DIR__."/../../resources/views/filament/pages/{$section}/*.blade.php") as $view) {
                 $slug = $section.'/'.basename($view, '.blade.php');
                 $slugs[$slug] = [$slug];
@@ -37,6 +37,6 @@ class ShowcasePagesTest extends TestCase
         $this->actingAs(User::factory()->create(['email' => 'admin@example.com']))
             ->get("/admin/{$slug}")
             ->assertOk()
-            ->assertSee('rk-card', escape: false);
+            ->assertSee('fi-page', escape: false);
     }
 }
