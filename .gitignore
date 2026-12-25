@@ -36,3 +36,5 @@ CLAUDE-UI.md
 CLAUDE-*.md
 .claudeignore
 SOP-CLAUDE-CODE.md
+/.claude/
+/.mcp.json
