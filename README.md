@@ -49,7 +49,7 @@
 | Build Tool | Vite | `^8.0` (`laravel-vite-plugin ^3.1`) |
 | Database (default dev) | SQLite | Ready (`database/database.sqlite`) |
 | Database (production) | MySQL / PostgreSQL | Configurable via `.env` |
-| Font | Outfit + DM Sans | Planned in Step 2 (custom theme) |
+| Font | Outfit + DM Sans | Terpasang di custom theme |
 
 ---
 
@@ -173,6 +173,10 @@ npm run dev
 
 Akses panel admin di **`http://127.0.0.1:8000/admin`**.
 
+### Akses Panel
+
+Di environment `local`, semua user bisa masuk. Di luar itu, hanya email yang terdaftar di `ADMIN_EMAILS` (dipisah koma) pada `.env`; kalau kosong, tidak ada yang bisa masuk.
+
 ### Perintah Penting Produksi
 
 ```bash
@@ -208,8 +212,8 @@ Aturan main yang wajib dijaga di repository ini:
 ## Roadmap
 
 - [x] **Step 1 — Fondasi:** Scaffold Laravel 13 + Filament v5, konfigurasi `.gitignore`, impor 76 SVG Super Graphic Ragaku, dan dokumentasi `README.md`.
-- [ ] **Step 2 — RAKIT Theme:** Generate Filament `viteTheme`, load font `Outfit` + `DM Sans`, dan *bridge* token Nisesa / Mening / Subawa ke panel theme.
-- [ ] **Step 3 — Dashboard ala TailAdmin:** Sidebar collapsible, topbar bersih, KPI Stats card custom, Chart widget, dan tabel aktivitas terbaru.
+- [x] **Step 2 — RAKIT Theme:** Generate Filament `viteTheme`, load font `Outfit` + `DM Sans`, dan *bridge* token Nisesa / Mening / Subawa ke panel theme.
+- [x] **Step 3 — Dashboard ala TailAdmin:** Sidebar collapsible, topbar bersih, KPI Stats card custom, Chart widget, dan tabel aktivitas terbaru. Data widget masih **dummy**.
 - [ ] **Step 4 — Verifikasi & Resource Pertama:** Cek visual desktop + mobile langsung di browser (Prinsip #6 RAKIT), lalu tambah sample domain Resource lengkap dengan Policy & Pest/Livewire test.
 
 ---
