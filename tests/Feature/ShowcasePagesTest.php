@@ -18,7 +18,7 @@ class ShowcasePagesTest extends TestCase
     {
         $slugs = [];
 
-        foreach (['charts', 'ui'] as $section) {
+        foreach (['charts', 'ui', 'indonesia'] as $section) {
             foreach (glob(__DIR__."/../../resources/views/filament/pages/{$section}/*.blade.php") as $view) {
                 $slug = $section.'/'.basename($view, '.blade.php');
                 $slugs[$slug] = [$slug];

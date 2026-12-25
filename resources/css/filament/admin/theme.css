@@ -424,3 +424,22 @@
     right: 0;
     translate: 0 0;
 }
+
+/* ==========================================================================
+   RAKIT print — hanya dokumen yang ikut tercetak
+   ========================================================================== */
+@media print {
+    body:has(.rk-print) :is(.fi-topbar, .fi-sidebar, .fi-header) {
+        display: none !important;
+    }
+
+    body:has(.rk-print) {
+        background: #fff !important;
+    }
+
+    .rk-print {
+        border: 0;
+        box-shadow: none;
+        animation: none;
+    }
+}
