@@ -1,7 +1,7 @@
 @php
     use App\Filament\Support\Rupiah;
 
-    $input = 'w-full rounded-lg border-gray-200 bg-transparent text-sm text-gray-900 dark:border-white/10 dark:text-white print:border-0 print:p-0';
+    $input = 'w-full rounded-lg border border-gray-200 bg-transparent px-3 py-2 text-sm text-gray-900 dark:border-white/10 dark:text-white print:border-0 print:p-0';
 @endphp
 
 <x-filament-panels::page>
