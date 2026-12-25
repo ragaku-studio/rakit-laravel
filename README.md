@@ -37,6 +37,36 @@
 
 ---
 
+## Fitur
+
+> Semua halaman memakai **data contoh** yang ditulis di kode. Belum ada yang tersimpan ke database, jadi reload mengembalikan kondisi awal.
+
+| Grup menu | Halaman |
+| :--- | :--- |
+| **Dashboard** | Ecommerce, Analytics, Marketing, CRM, SaaS, Sales, Finance, HR |
+| **CRM** | Inbox WhatsApp (balas & template cepat), Pipeline kanban (drag and drop) |
+| **Indonesia** | Peta penjualan per provinsi, Invoice PPN (bisa dicetak), simulasi Pembayaran |
+| **Forms** | Form Elements, Form Layout (section, tabs, wizard, repeater) |
+| **Tables** | Basic Tables, Data Tables (cari, urutkan, filter, detail) |
+| **Charts** | Line, Bar, Pie, Radar, Radial |
+| **UI Elements** | 21 halaman, dari Alerts sampai Videos |
+
+Selain itu:
+
+- **Ganti tema sekali klik:** Biru RAKIT, Lime Ragaku, Emerald, Violet, Rose, atau warna klien bebas. Disimpan per browser (cookie `rk_theme`).
+- **Dark mode**, pencarian halaman lewat `Ctrl+K` / `Cmd+K`, dan tampilan yang jalan di HP.
+- **Grafik SVG + Alpine** tanpa library chart tambahan, dengan tooltip dan animasi (mati otomatis kalau sistem diset "reduce motion").
+
+### Yang perlu diketahui sebelum dipakai ke klien
+
+- **Inbox** belum tersambung ke WhatsApp; tidak ada pesan yang terkirim.
+- **Pembayaran** hanya simulasi, belum terintegrasi Tripay. Nomor bayar dan biaya cuma contoh.
+- **Invoice** bukan faktur pajak resmi. PPN dihitung 12% × DPP 11/12 (efektif 11%), barang mewah 12% penuh; verifikasi ke konsultan pajak sebelum dipakai menagih.
+- **Peta provinsi** masih 33 provinsi, belum mengikuti pemekaran terbaru.
+- **Rupiah** baru dipakai di halaman CRM, Indonesia, dan Tables; dashboard lain masih memakai dolar.
+
+---
+
 ## Tech Stack
 
 | Layer | Teknologi | Versi Terpasang |
@@ -74,7 +104,7 @@ Token visual diambil dari repo **`rakit`** (`PHILOSOPHY.md`, `PRINCIPLES.md`, `r
 **Aturan Integrasi Token:**
 - Jangan import `rakit.css` atau `tonggol.css` secara utuh ke project ini.
 - Gunakan Filament custom theme (`viteTheme`) untuk memetakan token RAKIT ke CSS variables & hook `.fi-*` Filament.
-- Mulai dari **light mode** dulu yang matang (Prinsip #3 RAKIT: *kecil dulu, bukan lengkap dari awal*), baru perluas ke dark mode bila dibutuhkan.
+- Pakai variabel `--primary-*` (atau utility `primary-*`) untuk warna utama, jangan hex biru langsung, supaya ikut ganti tema.
 
 ---
 
@@ -121,26 +151,28 @@ Contoh pemakaian di Blade / PanelProvider Filament:
 ```text
 rakit-laravel/
 ├── app/
-│   ├── Filament/                  # Resources, Pages, Widgets (nanti dikelompokkan per domain)
-│   ├── Http/Controllers/
-│   ├── Models/
-│   └── Providers/
-│       └── Filament/
-│           └── AdminPanelProvider.php
-├── bootstrap/
-│   └── providers.php              # Pendaftaran AdminPanelProvider
-├── database/
-│   └── database.sqlite            # Default dev SQLite
-├── public/
-│   └── images/
-│       └── brand/                 # 76 SVG Super Graphic & Logo Ragaku Studio
+│   ├── Filament/
+│   │   ├── Pages/                 # Satu folder per grup menu (Dashboards, CrmSuite, Indonesia, Forms, Tables, Charts, Ui)
+│   │   ├── Support/               # Theme, ChartPath, Rupiah, Ppn
+│   │   └── Widgets/               # Widget dashboard Ecommerce
+│   ├── Http/Middleware/ApplyTheme.php
+│   └── Providers/Filament/AdminPanelProvider.php
+├── config/admin.php               # Daftar email yang boleh masuk panel
+├── public/images/                 # Brand SVG, peta dunia, peta Indonesia
 ├── resources/
-│   ├── css/
-│   │   └── app.css                # Tailwind CSS 4 entry point
-│   ├── js/
+│   ├── css/filament/admin/        # Theme Filament + token RAKIT
 │   └── views/
-├── routes/
+│       ├── components/rk/         # Komponen Blade: card, stat, grafik, peta, dll.
+│       └── filament/              # View halaman, widget, dan topbar
 └── tests/
+```
+
+Contoh pemakaian komponen:
+
+```blade
+<x-rk.card title="Penjualan">
+    <x-rk.area-chart :labels="['Jan', 'Feb', 'Mar']" :max="100" :series="[['name' => 'Order', 'values' => [40, 70, 55], 'class' => 'text-primary-500']]" />
+</x-rk.card>
 ```
 
 ---
@@ -166,7 +198,7 @@ php artisan migrate
 # 5. Buat akun admin Filament
 php artisan make:filament-user
 
-# 6. Jalankan server dev (Laravel + Vite)
+# 6. Jalankan server dev (Laravel + Vite, di dua terminal)
 php artisan serve
 npm run dev
 ```
@@ -176,6 +208,12 @@ Akses panel admin di **`http://127.0.0.1:8000/admin`**.
 ### Akses Panel
 
 Di environment `local`, semua user bisa masuk. Di luar itu, hanya email yang terdaftar di `ADMIN_EMAILS` (dipisah koma) pada `.env`; kalau kosong, tidak ada yang bisa masuk.
+
+### Test
+
+```bash
+php artisan test
+```
 
 ### Perintah Penting Produksi
 
@@ -213,8 +251,18 @@ Aturan main yang wajib dijaga di repository ini:
 
 - [x] **Step 1 — Fondasi:** Scaffold Laravel 13 + Filament v5, konfigurasi `.gitignore`, impor 76 SVG Super Graphic Ragaku, dan dokumentasi `README.md`.
 - [x] **Step 2 — RAKIT Theme:** Generate Filament `viteTheme`, load font `Outfit` + `DM Sans`, dan *bridge* token Nisesa / Mening / Subawa ke panel theme.
-- [x] **Step 3 — Dashboard ala TailAdmin:** Sidebar collapsible, topbar bersih, KPI Stats card custom, Chart widget, dan tabel aktivitas terbaru. Data widget masih **dummy**.
-- [ ] **Step 4 — Verifikasi & Resource Pertama:** Cek visual desktop + mobile langsung di browser (Prinsip #6 RAKIT), lalu tambah sample domain Resource lengkap dengan Policy & Pest/Livewire test.
+- [x] **Step 3 — Dashboard ala TailAdmin:** Sidebar collapsible, topbar bersih, KPI Stats card custom, Chart widget, dan tabel aktivitas terbaru. Data masih **dummy**.
+- [x] **Step 4 — Halaman Showcase:** 7 dashboard tambahan, Charts, UI Elements, Forms, Tables, dengan PHPUnit/Livewire test.
+- [x] **Step 5 — Ciri Khas:** Ganti tema, halaman Indonesia, dan demo CRM.
+- [ ] **Step 6 — Data Asli:** Sample domain Resource lengkap dengan Policy, dashboard dari database, filter tanggal, dan export.
+- [ ] **Step 7 — Integrasi:** WhatsApp (WAHA) dan Tripay.
+
+---
+
+## Sumber Data Peta
+
+- Peta dunia: [Natural Earth](https://www.naturalearthdata.com/) lewat [`world-atlas`](https://github.com/topojson/world-atlas) (ISC).
+- Peta provinsi Indonesia: [Natural Earth](https://www.naturalearthdata.com/) admin-1 (domain publik).
 
 ---
 
