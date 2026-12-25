@@ -72,6 +72,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->navigationGroups([
                 NavigationGroup::make('Dashboard')->icon('heroicon-o-squares-2x2'),
+                NavigationGroup::make('CRM')->icon('heroicon-o-chat-bubble-left-right')->collapsed(),
                 NavigationGroup::make('Indonesia')->icon('heroicon-o-map')->collapsed(),
                 NavigationGroup::make('Charts')->icon('heroicon-o-chart-pie')->collapsed(),
                 NavigationGroup::make('UI Elements')->icon('heroicon-o-puzzle-piece')->collapsed(),
