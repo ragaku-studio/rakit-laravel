@@ -4,7 +4,7 @@
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
             @foreach ($stats as $stat)
                 <div class="rk-card flex flex-col justify-between p-5 sm:p-6">
-                    <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#f4f6fb] text-[#13487f] dark:bg-white/5 dark:text-[#8fb6e0]">
+                    <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#f4f6fb] text-primary-800 dark:bg-white/5 dark:text-primary-300">
                         @if ($stat['icon'] === 'users')
                             <x-filament::icon icon="heroicon-o-users" class="h-6 w-6" />
                         @else

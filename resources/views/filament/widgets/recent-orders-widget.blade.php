@@ -13,7 +13,7 @@
                             wire:click="setStatusFilter('{{ $key }}')"
                             @class([
                                 'rounded-md px-2.5 py-1 text-xs font-medium transition',
-                                'bg-white text-[#13487f] shadow-xs dark:bg-slate-800 dark:text-white' => $statusFilter === $key,
+                                'bg-white text-primary-800 shadow-xs dark:bg-slate-800 dark:text-white' => $statusFilter === $key,
                                 'text-[#6f7d91] hover:text-[#2f353f] dark:text-slate-400 dark:hover:text-white' => $statusFilter !== $key,
                             ])
                         >
@@ -39,7 +39,7 @@
                         <tr class="transition hover:bg-[#f4f6fb]/70 dark:hover:bg-white/[0.02]">
                             <td class="py-3.5 pr-4">
                                 <div class="flex items-center gap-3">
-                                    <div class="hidden h-11 w-11 shrink-0 sm:flex items-center justify-center rounded-xl border border-[#e9edf5] bg-[#f4f6fb] font-[Outfit] text-xs font-bold text-[#13487f] dark:border-white/10 dark:bg-white/5 dark:text-[#8fb6e0]">
+                                    <div class="hidden h-11 w-11 shrink-0 sm:flex items-center justify-center rounded-xl border border-[#e9edf5] bg-[#f4f6fb] font-[Outfit] text-xs font-bold text-primary-800 dark:border-white/10 dark:bg-white/5 dark:text-primary-300">
                                         {{ $order['initials'] }}
                                     </div>
                                     <div>

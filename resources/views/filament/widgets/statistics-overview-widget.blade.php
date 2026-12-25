@@ -18,7 +18,7 @@
                             wire:click="setTab('{{ $key }}')"
                             @class([
                                 'rounded-md px-3 py-1.5 text-xs font-semibold transition',
-                                'bg-white text-[#13487f] shadow-xs dark:bg-slate-800 dark:text-white' => $activeTab === $key,
+                                'bg-white text-primary-800 shadow-xs dark:bg-slate-800 dark:text-white' => $activeTab === $key,
                                 'text-[#6f7d91] hover:text-[#2f353f] dark:text-slate-400 dark:hover:text-white' => $activeTab !== $key,
                             ])
                         >

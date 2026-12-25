@@ -18,7 +18,7 @@
             @foreach ($regions as $region)
                 <div class="flex items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
-                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#eef4fb] font-[Outfit] text-xs font-bold text-[#13487f] dark:bg-white/10 dark:text-[#8fb6e0]">
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-50 font-[Outfit] text-xs font-bold text-primary-800 dark:bg-white/10 dark:text-primary-300">
                             {{ $region['code'] }}
                         </div>
                         <div>

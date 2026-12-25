@@ -23,8 +23,8 @@ class CustomersDemographicWidget extends Widget
     protected function getViewData(): array
     {
         $regions = [
-            ['code' => 'ID', 'name' => 'Indonesia', 'customers' => 2379, 'color' => '#13487f'],
-            ['code' => 'SG', 'name' => 'Singapore', 'customers' => 856, 'color' => '#3a73ba'],
+            ['code' => 'ID', 'name' => 'Indonesia', 'customers' => 2379, 'color' => 'var(--primary-800)'],
+            ['code' => 'SG', 'name' => 'Singapore', 'customers' => 856, 'color' => 'var(--primary-500)'],
             ['code' => 'MY', 'name' => 'Malaysia', 'customers' => 547, 'color' => '#f3b41b'],
         ];
 

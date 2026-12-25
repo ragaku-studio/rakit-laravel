@@ -3,6 +3,8 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\Dashboard;
+use App\Filament\Support\Theme;
+use App\Http\Middleware\ApplyTheme;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -37,20 +39,7 @@ class AdminPanelProvider extends PanelProvider
             ->favicon(asset('images/brand/logo-sm-colored.svg'))
             ->font('DM Sans')
             ->colors([
-                // Nisesa — Primary RAKIT (#13487F)
-                'primary' => [
-                    50 => '#eef4fb',
-                    100 => '#dce9f6',
-                    200 => '#b9d3ed',
-                    300 => '#8fb6e0',
-                    400 => '#5f94cf',
-                    500 => '#3a73ba',
-                    600 => '#245c9e',
-                    700 => '#1a4e8a',
-                    800 => '#13487f',
-                    900 => '#0d3157',
-                    950 => '#081f38',
-                ],
+                'primary' => Theme::presets()[Theme::DEFAULT]['palette'],
                 // Mening — Neutral/Surface RAKIT
                 'gray' => [
                     50 => '#fafbfe',
@@ -79,19 +68,7 @@ class AdminPanelProvider extends PanelProvider
                     900 => '#6e4e0a',
                     950 => '#453006',
                 ],
-                'info' => [
-                    50 => '#eef4fb',
-                    100 => '#dce9f6',
-                    200 => '#b9d3ed',
-                    300 => '#8fb6e0',
-                    400 => '#5f94cf',
-                    500 => '#3a73ba',
-                    600 => '#245c9e',
-                    700 => '#1a4e8a',
-                    800 => '#13487f',
-                    900 => '#0d3157',
-                    950 => '#081f38',
-                ],
+                'info' => Theme::presets()[Theme::DEFAULT]['palette'],
             ])
             ->navigationGroups([
                 NavigationGroup::make('Dashboard')->icon('heroicon-o-squares-2x2'),
@@ -105,6 +82,13 @@ class AdminPanelProvider extends PanelProvider
             ->renderHook(
                 PanelsRenderHook::USER_MENU_BEFORE,
                 fn (): View => view('filament.topbar.theme-toggle'),
+            )
+            ->renderHook(
+                PanelsRenderHook::USER_MENU_BEFORE,
+                fn (): View => view('filament.topbar.color-theme', [
+                    'presets' => Theme::presets(),
+                    'active' => Theme::resolve(request()->cookie(Theme::COOKIE)),
+                ]),
             )
             ->sidebarCollapsibleOnDesktop()
             ->sidebarWidth('16.5rem')
@@ -129,6 +113,7 @@ class AdminPanelProvider extends PanelProvider
             ->middleware([
                 DisableBladeIconComponents::class,
                 EncryptCookies::class,
+                ApplyTheme::class,
                 AddQueuedCookiesToResponse::class,
                 StartSession::class,
                 ShareErrorsFromSession::class,
